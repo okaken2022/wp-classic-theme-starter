@@ -7,6 +7,7 @@
 | [PHP.md](./PHP.md) | テンプレート構成・PHP の規約 |
 | [JS.md](./JS.md) | main.js・アニメーション・スライダー |
 | [DEPLOY.md](./DEPLOY.md) | GitHub Actions による FTP デプロイ |
+| [SECURITY.md](./SECURITY.md) | テーマで行うセキュリティ対策・移行後に各環境で行うこと |
 
 ## AI 向けの設定（どこに何があるか）
 

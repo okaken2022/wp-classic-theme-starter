@@ -25,6 +25,7 @@ inc/setup.php            テーマサポート・グローバルナビ定義 sta
 inc/enqueue.php          CSS/JS 読み込み（外部ライブラリのバージョン固定もここ）
 inc/helpers.php          starter_theme_img() / starter_theme_page_url() など
 inc/post-types.php       カスタム投稿タイプ
+inc/security.php         XML-RPC 停止・ユーザー名の列挙防止・バージョン非表示・セキュリティヘッダー（docs/SECURITY.md）
 page-{slug}.php          固定ページ（スラッグと一致させる）
 template-parts/          共通パーツ（$args で値を渡す）
 sass/                    abstracts → base → layout → components → pages → utility

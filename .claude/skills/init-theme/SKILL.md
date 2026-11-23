@@ -43,3 +43,4 @@ npm run lint
 - Local の `wp-content/themes/<slug>/` にこのリポジトリを置き、管理画面でテーマを有効化する
 - GitHub の Settings > Secrets and variables > Actions に、`docs/DEPLOY.md` の Secrets を登録する
 - Settings > Environments > production に Required reviewers を設定する（本番の誤デプロイ防止）
+- テスト環境・本番では `docs/SECURITY.md` の「テスト環境・本番で行うこと（移行後）」を実施する
