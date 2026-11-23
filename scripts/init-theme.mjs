@@ -8,9 +8,13 @@
  *   STARTER_THEME  → SAMPLE_CORP   （定数）
  *   starter-theme  → sample-corp   （ハンドル名・Text Domain・package name）
  *   Starter Theme  → 株式会社サンプル（Theme Name）
+ *
+ * あわせて README.md の 1 行目のタイトルと package.json の description を
+ * --name の値で案件用に書き換える。
+ * .claude/skills/init-theme/ は仮名そのものを説明しているので置換しない。
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 
 const { values } = parseArgs({
@@ -39,23 +43,38 @@ const replacements = [
 ];
 
 const IGNORE = new Set(["node_modules", ".git", "css", "img", "init-theme.mjs", "package-lock.json"]);
+// ルートからの相対パスで除外するもの（仮名の説明を含むため）
+const IGNORE_PATHS = new Set([join(".claude", "skills", "init-theme")]);
 const EXTENSIONS = /\.(php|scss|js|mjs|json|md|css|yml)$/;
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
     if (IGNORE.has(name)) continue;
     const path = join(dir, name);
+    if (IGNORE_PATHS.has(relative(".", path))) continue;
     if (statSync(path).isDirectory()) walk(path, out);
     else if (EXTENSIONS.test(name)) out.push(path);
   }
   return out;
 }
 
+// ファイル単位の追加の書き換え（仮名の置換のあとに適用）
+const fileEdits = {
+  "README.md": (text) => text.replace(/^# .*$/m, () => `# ${values.name}`),
+  "package.json": (text) => {
+    const pkg = JSON.parse(text);
+    pkg.description = `${values.name}の WordPress テーマ`;
+    return `${JSON.stringify(pkg, null, 2)}\n`;
+  },
+};
+
 let changed = 0;
 for (const file of walk(".")) {
   const before = readFileSync(file, "utf8");
   let after = before;
   for (const [from, to] of replacements) after = after.split(from).join(to);
+  const edit = fileEdits[relative(".", file)];
+  if (edit) after = edit(after);
   if (after !== before) {
     changed++;
     console.log(`${values["dry-run"] ? "[dry-run] " : ""}更新: ${file}`);

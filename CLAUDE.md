@@ -3,6 +3,9 @@
 コーポレートサイト用の **クラシック WordPress テーマ**（Gutenberg 無効・PHP テンプレート中心）。
 リポジトリのルート = テーマフォルダ（`wp-content/themes/<slug>/` にそのまま置く）。
 
+> **Claude Code はテーマのフォルダ（このファイルがあるフォルダ）を開いて使う。**
+> Local のサイトフォルダなど親フォルダで開くと、`.claude/settings.json`（hooks・権限）や `.claude/skills/` が読み込まれない。
+
 ## コマンド
 
 ```bash
@@ -51,7 +54,7 @@ docs/                    人向けの詳細ドキュメント
 ## 実装後の確認
 
 1. hooks のビルド・lint が通っていること
-2. `.claude/launch.json` の Local サイトをブラウザで開き、**375px と 1280px** で表示を確認する
+2. `.claude/launch.json` の Local サイト（`url`）をブラウザで開き、**375px と 1280px** で表示を確認する
 3. コンソールに JS エラーが出ていないこと
 
 ## 詳細

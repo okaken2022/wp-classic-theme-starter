@@ -17,7 +17,11 @@ npm ci
 
 ## 3. 初期化
 
-Claude Code でテーマフォルダを開き、`/init-theme` を実行する。手動で行う場合は次のとおり。
+Claude Code で**テーマフォルダ**（`wp-content/themes/<theme_slug>/`）を開き、`/init-theme` を実行する。
+
+> Claude Code は必ずテーマフォルダを開いて使う。Local のサイトフォルダなど親フォルダで開くと、`$CLAUDE_PROJECT_DIR` がテーマフォルダにならず、`.claude/settings.json`（編集後のビルド・lint の hooks、権限）や `.claude/skills/` が読み込まれない。
+
+手動で行う場合は次のとおり。
 
 ```bash
 node scripts/init-theme.mjs --name "株式会社サンプル" --slug sample_corp
@@ -26,10 +30,17 @@ npm install   # package-lock.json の name を更新
 
 続けて次を設定する。
 
-- `.claude/launch.json` の `url` を Local のサイト URL にする
+- `.claude/launch.json` の `url` を Local のサイト URL にする（下記）
 - `sass/abstracts/_variables.scss` の配色・フォント
 - `inc/enqueue.php` の Google Fonts
 - `inc/setup.php` のグローバルナビ
+
+### Local のサイト URL
+
+Local アプリでサイトの **Open site** を押し、ブラウザに表示された URL をそのまま `.claude/launch.json` の `url` に入れる。
+
+- 通常（Site domains）: `http://<site>.local`
+- **localhost モード**（Preferences > Advanced > Router mode が localhost）: `http://localhost:<port>`。この場合 `*.local` のドメインは使えない。ポートはサイトごとに異なり、Local を再起動すると変わることがあるので、つながらなくなったら開き直して確認する
 
 ## 4. ビルドして有効化
 

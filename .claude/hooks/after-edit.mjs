@@ -6,11 +6,14 @@
  * - *.php  → php -l（php が無ければスキップ）
  *
  * 失敗したら exit 2 で stderr を Claude に返し、その場で修正させる。
+ *
+ * コマンドは、編集したファイルから親をたどって最初に見つかった package.json（と style.css）の
+ * フォルダ（= テーマのルート）で実行する。$CLAUDE_PROJECT_DIR がテーマの
+ * フォルダとずれていても動くようにするため。
  */
 import { spawnSync } from "node:child_process";
-import { relative } from "node:path";
-
-const projectDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+import { existsSync } from "node:fs";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 
 let input = "";
 for await (const chunk of process.stdin) input += chunk;
@@ -24,8 +27,25 @@ try {
 }
 if (!filePath) process.exit(0);
 
-const rel = relative(projectDir, filePath);
-if (rel.startsWith("..") || rel.startsWith("node_modules")) process.exit(0);
+const baseDir = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+const absPath = isAbsolute(filePath) ? filePath : resolve(baseDir, filePath);
+
+// 編集したファイルの親をたどって、package.json と style.css のあるテーマのルートを探す
+function findThemeRoot(start) {
+  let dir = dirname(start);
+  while (true) {
+    if (existsSync(join(dir, "package.json")) && existsSync(join(dir, "style.css"))) return dir;
+    const parent = dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
+}
+
+const projectDir = findThemeRoot(absPath);
+if (!projectDir) process.exit(0);
+
+const rel = relative(projectDir, absPath);
+if (rel.startsWith("..") || rel.split(/[\\/]/).includes("node_modules")) process.exit(0);
 
 const run = (cmd, args) =>
   spawnSync(cmd, args, { cwd: projectDir, encoding: "utf8", shell: process.platform === "win32" });
