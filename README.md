@@ -5,6 +5,7 @@ Claude Code で作業しやすいように整えた、コーポレートサイ�
 - PHP テンプレート中心（Gutenberg 無効）
 - Dart Sass（`@use` / `@forward`）+ BEM + デザイントークン
 - GSAP（ScrollTrigger）/ Splide
+- SEO・計測の部品：GA4（本番だけ・キーイベント用のイベント付き）、旧 URL の 301 マップ、FAQ 構造化データ（[docs/SEO.md](docs/SEO.md)）
 - GitHub Actions：ビルド・lint を通してから FTP デプロイ（Staging は自動、Production は手動）
 - Claude Code 向け：`CLAUDE.md`、パス別ルール、スキル（`/new-page` など）、編集後に自動でビルド・lint する hooks
 
@@ -45,3 +46,5 @@ Claude Code で作業しやすいように整えた、コーポレートサイ�
 ## ドキュメント
 
 [docs/README.md](docs/README.md) を参照。
+
+公開前には [docs/SEO.md](docs/SEO.md) のチェックリスト（301・noindex・sitemap・Search Console・GA4・OGP など）と [docs/SECURITY.md](docs/SECURITY.md) を確認する。

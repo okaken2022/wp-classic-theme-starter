@@ -31,3 +31,24 @@ function starter_theme_page_url($slug) {
 function starter_theme_is_current($slug) {
     return is_page($slug) || is_post_type_archive($slug) || is_singular($slug);
 }
+
+/**
+ * 本番のホスト名（「設定 > 一般」の「本番のホスト名」）。未設定なら空文字。
+ *
+ * 例: www.example.co.jp
+ */
+function starter_theme_production_host() {
+    return strtolower(trim((string) get_option('starter_theme_production_host', '')));
+}
+
+/**
+ * いま本番のホストで表示しているか（テスト環境・Local では false）
+ */
+function starter_theme_is_production() {
+    $production = starter_theme_production_host();
+    if ('' === $production) {
+        return false;
+    }
+    $host = isset($_SERVER['HTTP_HOST']) ? strtolower((string) wp_unslash($_SERVER['HTTP_HOST'])) : '';
+    return $host === $production;
+}

@@ -8,6 +8,7 @@
 | [JS.md](./JS.md) | main.js・アニメーション・スライダー |
 | [DEPLOY.md](./DEPLOY.md) | GitHub Actions による FTP デプロイ |
 | [SECURITY.md](./SECURITY.md) | テーマで行うセキュリティ対策・移行後に各環境で行うこと |
+| [SEO.md](./SEO.md) | 見出し・タイトル・説明文・構造化データ・GA4・旧 URL の転送・公開前チェックリスト |
 
 ## AI 向けの設定（どこに何があるか）
 

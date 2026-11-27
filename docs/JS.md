@@ -13,6 +13,8 @@
 | `initSliders()` | `.splide` を `SPLIDE_PRESETS` の設定で初期化 |
 | `initScrollAnimations()` | `fade-in-*` |
 | `initCropAnimations()` | `crop-from-*` に `.is-visible` |
+| `initContactLinkTracking()` | `tel:` / `mailto:` のクリックを GA4 に `phone_click` / `email_click` で送る |
+| `initFormLeadTracking()` | Contact Form 7 の送信完了で `generate_lead` を送り、`data-thanks-url` があれば完了ページへ移動（[SEO.md](./SEO.md#ga4)） |
 
 `prefers-reduced-motion: reduce` のときはアニメーションを省略する。
 

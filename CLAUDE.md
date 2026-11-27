@@ -26,6 +26,9 @@ inc/enqueue.php          CSS/JS 読み込み（外部ライブラリのバージ
 inc/helpers.php          starter_theme_img() / starter_theme_page_url() など
 inc/post-types.php       カスタム投稿タイプ
 inc/security.php         XML-RPC 停止・ユーザー名の列挙防止・バージョン非表示・セキュリティヘッダー（docs/SECURITY.md）
+inc/seo.php              FAQ 構造化データ starter_theme_faq_jsonld()・本番の noindex 警告（docs/SEO.md）
+inc/analytics.php        GA4（設定 > 一般で測定 ID と本番ホストを入れたときだけ出力）
+inc/redirects.php        旧 URL → 新 URL の 301 マップ（404 のときだけ）
 page-{slug}.php          固定ページ（スラッグと一致させる）
 template-parts/          共通パーツ（$args で値を渡す）
 sass/                    abstracts → base → layout → components → pages → utility

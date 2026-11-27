@@ -31,6 +31,16 @@ get_template_part('template-parts/page-nav', null, array('items' => array(
 | `starter_theme_page_url('company')` | 固定ページの URL（無ければ `/company/`） |
 | `starter_theme_is_current('company')` | ナビの現在地判定 |
 
+## SEO・計測（`inc/seo.php` / `inc/analytics.php` / `inc/redirects.php`）
+
+| 関数・設定 | 用途 |
+|---|---|
+| `starter_theme_faq_jsonld($faq)` | FAQPage の構造化データを出力 |
+| `starter_theme_is_production()` | 本番のホストで表示しているか（設定 > 一般「本番のホスト名」） |
+| `starter_theme_redirect_map()` | 旧 URL → 新 URL の 301（404 のときだけ） |
+
+詳しくは [SEO.md](./SEO.md)。
+
 ## グローバルナビ
 
 `inc/setup.php` の `starter_theme_nav_items()` が唯一の定義元。header と footer はここから生成する。

@@ -161,7 +161,63 @@
     });
   }
 
+  /* ------------------------------------------------------------------
+   * GA4 イベント（gtag は inc/analytics.php が本番だけ出力する）
+   * gtag が無い環境（テスト環境・Local・広告ブロック）では送らない
+   * ------------------------------------------------------------------ */
+  const sendGaEvent = (name, params) => {
+    if (typeof window.gtag !== "function") return false;
+    window.gtag("event", name, params);
+    return true;
+  };
+
+  // 電話（tel:）・メール（mailto:）のリンクのクリック → phone_click / email_click
+  function initContactLinkTracking() {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+      if (!link) return;
+      const href = link.getAttribute("href");
+      sendGaEvent(href.startsWith("tel:") ? "phone_click" : "email_click", { link_url: href });
+    });
+  }
+
+  /*
+   * Contact Form 7 の送信完了 → generate_lead を送ってから完了ページへ
+   * 完了ページへ移動させるときは、ショートコードを data-thanks-url 付きの要素で囲む:
+   *   <div data-thanks-url="<?php echo starter_theme_page_url('contact/thanks'); ?>">
+   *     <?php echo do_shortcode('[contact-form-7 id="..."]'); ?>
+   *   </div>
+   * GA が読み込めなくても必ず移動する（event_callback が来なくてもタイマーで移動）。
+   */
+  function initFormLeadTracking() {
+    document.addEventListener("wpcf7mailsent", (event) => {
+      const wrapper = event.target.closest("[data-thanks-url]");
+      const thanksUrl = wrapper ? wrapper.dataset.thanksUrl : "";
+
+      let moved = false;
+      const goThanks = () => {
+        if (moved || !thanksUrl) return;
+        moved = true;
+        window.location.href = thanksUrl;
+      };
+
+      const sent = sendGaEvent("generate_lead", {
+        form_id: event.detail && event.detail.contactFormId ? String(event.detail.contactFormId) : "",
+        event_callback: goThanks,
+        event_timeout: 1000,
+      });
+
+      if (sent) {
+        window.setTimeout(goThanks, 1200);
+      } else {
+        goThanks();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
+    initContactLinkTracking();
+    initFormLeadTracking();
     initNav();
     initHeaderScroll();
     initPageTop();
