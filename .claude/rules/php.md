@@ -27,4 +27,9 @@ paths:
 - `template-parts` へは `get_template_part('template-parts/xxx', null, $args)` で値を渡し、パーツ冒頭のコメントに受け取る `$args` を書く
 - 関数・フック・グローバル変数は `starter_theme_` プレフィックス
 - グローバルナビへの追加は `inc/setup.php` の `starter_theme_nav_items()` だけで行う（header/footer は自動で反映）
-- 見出しは 1 ページに `h1` が 1 つ（page-head が出力）。セクションは `h2` から
+- 見出しは 1 ページに `h1` が 1 つ（page-head が出力）で、そのページのメインキーワードを含める。セクションは `h2`、その中は `h3`（階層を飛ばさない）、`h4` は最小限。英字の飾り見出しは `h` タグにしない
+- `<title>`・`meta description`・OGP・canonical はテーマで出力しない（SEO SIMPLE PACK が出す）
+- 画面に Q&A を表示したページでは、同じ配列で `starter_theme_faq_jsonld($faq)` を呼んで構造化データを出す
+- GA4 のタグを直書きしない（`inc/analytics.php` が本番だけ出力する）。お問い合わせフォームは `data-thanks-url` 付きの要素で囲む
+- 旧サイトの URL の転送は `inc/redirects.php` の `starter_theme_redirect_map()` に書く
+- 詳細とページ公開前のチェックリストは `docs/SEO.md`
