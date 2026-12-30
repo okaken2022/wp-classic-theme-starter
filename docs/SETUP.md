@@ -58,7 +58,7 @@ npm run build
 
 ## 6. デプロイ設定
 
-[DEPLOY.md](./DEPLOY.md) の Secrets を登録する。
+`.env.github`（`/init-theme` が作る。無ければ `.env.github.example` をコピー）に FTP の情報を入れ、空欄の行を消してから、ターミナルで `gh secret set -f .env.github -R okaken2022/リポジトリ名` を実行する。登録できたら `.env.github` は削除する。詳しくは [DEPLOY.md](./DEPLOY.md)。
 
 ## 7. 公開しない資料
 

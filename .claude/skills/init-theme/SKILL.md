@@ -41,6 +41,5 @@ npm run lint
 - Claude Code は**テーマのフォルダを開いて**使う（親フォルダで開くと `.claude/settings.json` の hooks や skills が読み込まれない）
 
 - Local の `wp-content/themes/<slug>/` にこのリポジトリを置き、管理画面でテーマを有効化する
-- GitHub の Settings > Secrets and variables > Actions に、`docs/DEPLOY.md` の Secrets を登録する
-- Settings > Environments > production に Required reviewers を設定する（本番の誤デプロイ防止）
+- FTP 自動デプロイの登録：作成済みの `.env.github` に FTP の情報を入れ、空欄の行を消し、ターミナルで `gh secret set -f .env.github -R okaken2022/<リポジトリ名>` を実行する（リポジトリ名は `git remote` で調べ、実際の名前を入れたコマンドを伝える。要 `gh auth login`）。登録できたら `.env.github` を削除する。値の入力はユーザーが行い、Claude は `.env.github` を読まない
 - テスト環境・本番では `docs/SECURITY.md` の「テスト環境・本番で行うこと（移行後）」を実施する

@@ -14,7 +14,8 @@
     "lint": "npm run lint:css && npm run lint:php",
     "lint:css": "stylelint \"sass/**/*.scss\"",
     "lint:css:fix": "stylelint \"sass/**/*.scss\" --fix",
-    "lint:php": "node scripts/lint-php.mjs"
+    "lint:php": "node scripts/lint-php.mjs",
+    "secrets": "node scripts/set-secrets.mjs"
   },
   "devDependencies": {
     "sass": "^1.83.0",

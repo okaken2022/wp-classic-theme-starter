@@ -11,9 +11,10 @@
  *
  * あわせて README.md の 1 行目のタイトルと package.json の description を
  * --name の値で案件用に書き換える。
+ * FTP 情報の登録用ファイル .env.github が無ければ、ひな形から作る（git 管理外）。
  * .claude/skills/init-theme/ は仮名そのものを説明しているので置換しない。
  */
-import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { parseArgs } from "node:util";
 
@@ -84,5 +85,9 @@ for (const file of walk(".")) {
 
 console.log(`\n${changed} ファイルを${values["dry-run"] ? "置換予定" : "置換しました"}。`);
 if (!values["dry-run"]) {
+  if (existsSync(".env.github.example") && !existsSync(".env.github")) {
+    copyFileSync(".env.github.example", ".env.github");
+    console.log(".env.github を作成しました。FTP の情報を入れて GitHub に登録してください（docs/DEPLOY.md）。");
+  }
   console.log("package-lock.json を更新するため npm install を実行してください。");
 }

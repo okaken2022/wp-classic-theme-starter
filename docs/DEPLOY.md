@@ -12,7 +12,56 @@ lint かビルドが失敗したらデプロイしない。
 
 ## Secrets
 
-Settings > Secrets and variables > Actions に登録する。
+Settings > Secrets and variables > Actions に登録する。手で入れる代わりに、コマンドでまとめて登録できる。
+
+### コマンドで登録する（おすすめ）
+
+最初の 1 回だけ GitHub CLI（gh）を入れてログインする。[公式のリリース](https://github.com/cli/cli/releases/latest)の `gh_*_macOS_universal.pkg` を入れるのが早い（`brew install gh` は古い macOS だとソースからのビルドになり時間がかかる）。
+
+```bash
+gh auth login
+```
+
+案件ごとに、テーマフォルダで次の順に行う。
+
+1. `.env.github` に FTP の情報を入れる。`/init-theme` を実行すると空のファイルができている。無いときはひな形から作る
+
+   ```bash
+   cp .env.github.example .env.github
+   ```
+
+2. **空欄のままの行を消す**（空の値で登録・上書きされるのを防ぐため。本番が未定なら `*_PRODUCTION` の 4 行を消す）
+3. ターミナルで登録する（`リポジトリ名` は案件のものに変える）
+
+   ```bash
+   gh secret set -f .env.github -R okaken2022/リポジトリ名
+   ```
+
+4. 登録された名前を確認する（値は表示されない）
+
+   ```bash
+   gh secret list -R okaken2022/リポジトリ名
+   ```
+
+5. **`.env.github` を削除する**。git とデプロイの対象からは外してあるが、WPvivid などでテーマフォルダごと移行すると、FTP の情報がサーバーに上がってしまう
+
+本番の情報があとで決まったら、`.env.github` を作り直して本番の 4 行だけ入れ、同じ手順で登録する。書いていない項目は GitHub 側にそのまま残る。
+
+値の入力はユーザーが行う（Claude Code は `.env.github` を読まない設定）。
+
+#### npm run secrets を使う場合
+
+同じ `.env.github` を読み、空欄の除外と登録後のファイル削除まで自動で行う。登録先は、そのフォルダの git remote のリポジトリ。
+
+```bash
+npm run secrets -- --dry-run         # 登録する名前の確認（値は表示しない）
+npm run secrets -- --environments    # 登録。Environments（staging / production）も作る
+```
+
+- `--keep` を付けると、登録後も `.env.github` を残す
+- `--environments` は production の承認者（Required reviewers）に自分を付ける。無料プランの非公開リポジトリでは付けられないので、そのときは承認なしで作られる
+
+### 名前と値の例
 
 | 名前 | 例 |
 |---|---|

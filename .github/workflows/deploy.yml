@@ -112,6 +112,7 @@ jobs:
             **/*.pdf
             **/*.map
             **/.DS_Store
+            **/.env*
             **/.editorconfig
             **/.nvmrc
             **/.stylelintrc.json

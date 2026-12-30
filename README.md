@@ -34,6 +34,8 @@ Claude Code で作業しやすいように整えた、コーポレートサイ�
 | `npm run watch` | 監視ビルド |
 | `npm run lint` | stylelint + `php -l` |
 | `node scripts/init-theme.mjs --name "サイト名" --slug my_theme` | テーマ名・プレフィックスの一括置換 |
+| `gh secret set -f .env.github -R okaken2022/リポジトリ名` | `.env.github` の FTP 情報を GitHub の Secrets に一括登録（[docs/DEPLOY.md](docs/DEPLOY.md)） |
+| `npm run secrets` | 同じ登録を、空欄の除外とファイル削除まで自動で行う |
 
 ## Claude Code スキル
 

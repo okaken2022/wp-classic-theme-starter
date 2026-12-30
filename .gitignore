@@ -14,6 +14,7 @@ Thumbs.db
 # Secrets
 .env
 .env.*
+!.env.github.example
 
 # Claude Code の個人設定
 .claude/settings.local.json

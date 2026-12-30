@@ -54,6 +54,7 @@ docs/                    人向けの詳細ドキュメント
 - 新しい固定ページ: `/new-page <slug> <ページ名>`
 - Figma からセクション実装: `/figma-to-section <Figma URL>`
 - 新規案件の初期化: `/init-theme`
+- FTP 自動デプロイの登録: ユーザーが `.env.github` に値を入れ、`gh secret set -f .env.github -R okaken2022/リポジトリ名` を実行する（`docs/DEPLOY.md`。`.env.github` の中身は読まない）
 
 ## 実装後の確認
 
